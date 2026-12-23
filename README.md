@@ -1,35 +1,34 @@
 # BearSpearForSurvival
 
-Мод для **The Long Dark** добавляет в режим выживания крафт медвежьего копья и борьбу с атакующим медведем по механике Wintermute.
+This mod for **The Long Dark** lets you craft a bear spear in Survival Mode and use it to fend off charging bears with the struggle mechanics from WINTERMUTE.
 
-[Скачать BearSpearForSurvival.dll](../../raw/refs/heads/main/BearSpearForSurvival.dll) · Версия 1.0.0
+[Download BearSpearForSurvival.dll](../../raw/refs/heads/main/BearSpearForSurvival.dll) · Version 1.0.0
 
-## Установка
+## Installation
 
-1. Установите MelonLoader и запустите игру один раз. Для сборки использовалась версия 0.7.2.
-2. Закройте игру. Если у вас остались ArchiSpearTest.dll и ArchiSpearCombat.dll, уберите их из Mods.
-3. Скопируйте BearSpearForSurvival.dll в папку Mods. Остальные файлы нужны только для сборки.
+1. Install MelonLoader and launch the game once. This mod was built with MelonLoader 0.7.2.
+2. Copy `BearSpearForSurvival.dll` into the `Mods` folder. You only need the other files if you plan to build the mod from source.
 
-Перед первым запуском сделайте копию сохранения.
+Back up your save before launching the game with the mod for the first time.
 
-## Как использовать
+## How to use the spear
 
-Выкуйте наконечник в кузнице и соберите копьё на верстаке. Возьмите его в руки, повернитесь к атакующему медведю и заранее поднимите копьё. При попадании следуйте подсказкам на экране.
+Craft the spearhead at a forge, then assemble the spear at a workbench. Equip the spear, face the charging bear, and raise the spear before the bear reaches you. Once the spear connects, follow the on-screen prompts.
 
-В тесте боевой механики медведь с 500 HP погиб после трёх выигранных схваток. Первые два попадания сняли по 220 HP. После первого начался отсчёт кровотечения на 300 игровых минут. Второе попадание не сбросило таймер.
+In a combat test, it took three successful struggles to kill a bear with 500 HP. The first two hits dealt 220 damage each. The first hit started a bleed-out timer of 300 in-game minutes. The second hit did not reset the timer.
 
-## Сборка из исходников
+## Building from source
 
-Нужны Windows, PowerShell 7 с Roslyn, .NET Runtime 6 x64 и установленная игра с библиотеками MelonLoader. Скачайте весь проект, откройте терминал в его каталоге и укажите свой путь к игре.
+You’ll need Windows, PowerShell 7 with Roslyn, the .NET 6 Runtime (x64), and a copy of the game with MelonLoader installed. Download the entire project, open a terminal in the project folder, and run the following command using the path to your game installation.
 
 ~~~powershell
 pwsh -File .\Build.ps1 -GameDir "C:\Program Files (x86)\Steam\steamapps\common\TheLongDark"
 ~~~
 
-Скрипт создаёт BearSpearForSurvival.dll в каталоге проекта. Mod.cs отвечает за рецепты, значок и модель. Combat.cs подключает борьбу и задаёт запасные настройки для обычного медведя. Библиотеки игры в репозиторий не входят.
+The script creates `BearSpearForSurvival.dll` in the project folder. `Mod.cs` handles the crafting recipes, icon, and model. `Combat.cs` enables spear struggles and provides fallback settings for regular bears. The repository does not include the game libraries.
 
-## Лицензия
+## License
 
-Код Mod.cs, Combat.cs и Build.ps1 распространяется по [GNU GPL версии 3](LICENSE) (GPL-3.0-only). Модель World.bin и текстура Spear.rgba, включая встроенные в DLL копии, не входят в эту лицензию.
+The code in `Mod.cs`, `Combat.cs`, and `Build.ps1` is licensed under the [GNU General Public License version 3](LICENSE) (GPL-3.0-only). This license excludes the model (`World.bin`) and texture (`Spear.rgba`), including the copies embedded in the DLL.
 
-Неофициальный мод. Автор — Archi.
+Unofficial mod by Archi_ept.
